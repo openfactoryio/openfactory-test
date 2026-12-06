@@ -9,7 +9,7 @@
 
 devices:
   vtempsens1:
-    uuid: OPCUA-SENSOR-001
+    uuid: OPCUA-Sensor-001
 
     connector:
       type: opcua

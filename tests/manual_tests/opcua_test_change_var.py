@@ -10,7 +10,7 @@ ksql = KSQLDBClient(config.KSQLDB_URL)
 ofa = OpenFactory(ksqlClient=KSQLDBClient(config.KSQLDB_URL))
 
 asset = Asset(
-    'OPCUA-SENSOR-001',
+    'OPCUA-Sensor-001',
     ksqlClient=ksql,
     bootstrap_servers=os.getenv("KAFKA_BROKER"))
 
