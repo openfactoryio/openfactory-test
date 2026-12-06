@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------------------------------
+# 🏭 OpenFactory configuration file for DEMO_STREAMLIT_APP
+# ---------------------------------------------------------------------------------------
+# Environment variables:
+#
+# Optional:
+#   DEMO_STREAMLIT_APP_LOG_LEVEL       Log level (default: DEBUG)
+#
+# ---------------------------------------------------------------------------------------
+
+apps:
+
+  streamlit-app:
+    uuid: DEMO-STREAMLIT-APP
+    image: ghcr.io/openfactoryio/streamlit-app-demo:${OPENFACTORY_VERSION}
+    image_pull_policy: always
+    environment:
+      - LOG_LEVEL=${STREAMLIT_DEMO_APP_LOG_LEVEL:-DEBUG}
+      - METRICS_ENDPOINT=${STREAMLIT_DEMO_APP_METRICS_ENDPOINT:-/metrics}
+    routing:
+      expose: true
+      port: 4000
+    networks:
+      - factory-net
