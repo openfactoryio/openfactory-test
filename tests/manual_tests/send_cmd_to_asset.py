@@ -7,7 +7,7 @@ from openfactory.kafka import KSQLDBClient
 ksql = KSQLDBClient(config.KSQLDB_URL)
 
 # Example 1: temp sensor
-temp_sensor = Asset('OPCUA-SENSOR-001', ksqlClient=ksql, bootstrap_servers=os.getenv("KAFKA_BROKER"))
+temp_sensor = Asset('OPCUA-Sensor-001', ksqlClient=ksql, bootstrap_servers=os.getenv("KAFKA_BROKER"))
 print(json.dumps(temp_sensor.methods()))
 print("Requesting Calibrate method ...")
 temp_sensor.Calibrate(sender_uuid='TEST')

@@ -8,7 +8,7 @@ from openfactory.kafka import KSQLDBClient
 
 ksql = KSQLDBClient(config.KSQLDB_URL)
 asset = Asset(
-    'OPCUA-SENSOR-002',
+    'VIRTUAL-SHDR-SENS',
     ksqlClient=ksql,
     bootstrap_servers=os.getenv("KAFKA_BROKER"))
 

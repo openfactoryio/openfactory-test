@@ -13,7 +13,7 @@ class TestLatency(TestCase):
     def setUpClass(cls):
         cls.ksql = KSQLDBClient(os.getenv("KSQLDB_URL"))
         cls.asset = Asset(
-            'OPCUA-SENSOR-001',
+            'OPCUA-Sensor-001',
             ksqlClient=cls.ksql,
             bootstrap_servers=os.getenv("KAFKA_BROKER")
         )
