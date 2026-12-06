@@ -17,6 +17,7 @@ class TestPrometheusTargets(unittest.TestCase):
         "demo-fastapi-app:5000",
         'demo-streamlit-app:4000',
         "demo-flask-app:5000",
+        "openfactory-monitor:4000",
     }
 
     def test_openfactory_targets_are_up(self):

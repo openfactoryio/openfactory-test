@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 # Deploy Assets for tests
+ofa apps up /workspaces/openfactory-test/ressources/apps/openfactory-monitor
 ofa apps up /workspaces/openfactory-test/ressources/apps/demo
 ofa apps up /workspaces/openfactory-test/ressources/apps/fastapiDemo
 ofa apps up /workspaces/openfactory-test/ressources/apps/flaskDemo
