@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------------------------------
+# 🏭 OpenFactory configuration file for OPENFACTORY-MONITOR
+# ---------------------------------------------------------------------------------------
+# Environment variables:
+#
+# Optional:
+#   OPENFACTORY-MONITOR_LOG_LEVEL       Log level (default: DEBUG)
+#
+# ---------------------------------------------------------------------------------------
+
+apps:
+  monitor-app:
+    uuid: OPENFACTORY-MONITOR
+    image: ghcr.io/openfactoryio/monitor-app:${OPENFACTORY_VERSION}
+    image_pull_policy: always
+    environment:
+      - LOG_LEVEL=${OPENFACTORY_MONITOR_LOG_LEVEL:-INFO}
+      - SHDR_PROBE=true
+      - OPCUA_PROBE=true
+    networks:
+      - factory-net
