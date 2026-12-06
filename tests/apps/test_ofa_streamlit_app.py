@@ -5,11 +5,13 @@ import unittest
 from operator import gt
 
 import requests
+from websocket import create_connection
 from openfactory.assets import Asset
 from openfactory.kafka import KSQLDBClient
 
 
 BASE_URL = "http://demo-streamlit-app.openfactory.local"
+WS_URL = BASE_URL.replace("http://", "ws://", 1)
 ASSET_UUID = "DEMO-STREAMLIT-APP"
 SENDER_UUID = "test-uuid"
 TIMEOUT = 10
@@ -26,6 +28,22 @@ class TestStreamlitEndpoints(unittest.TestCase):
 
     def test_health_endpoint(self) -> None:
         """ The embedded Streamlit runtime reports that it is healthy. """
+        response = requests.get(f"{BASE_URL}/_stcore/health", timeout=TIMEOUT, allow_redirects=False)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.text.strip(), "ok")
+
+    def test_websocket_connection(self) -> None:
+        """ Traefik forwards Streamlit WebSockets and disconnects do not stop the app. """
+        connection = create_connection(
+            f"{WS_URL}/_stcore/stream",
+            subprotocols=["streamlit"],
+            timeout=TIMEOUT,
+        )
+        try:
+            self.assertEqual(connection.getsubprotocol(), "streamlit")
+        finally:
+            connection.close()
+
         response = requests.get(f"{BASE_URL}/_stcore/health", timeout=TIMEOUT, allow_redirects=False)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.text.strip(), "ok")
