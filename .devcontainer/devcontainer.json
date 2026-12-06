@@ -2,7 +2,7 @@
   "name": "OpenFactory-Test - Minimal Dev Container to test OpenFactory release",
   "image": "ghcr.io/openfactoryio/devcontainer-py3.14:v0.6.8rc2",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:4.0.0": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:4.1.3": {},
     "ghcr.io/openfactoryio/openfactory-sdk/infra:0.6.8-rc.2": {},
     "ghcr.io/openfactoryio/openfactory-sdk/connectors:0.6.8-rc.2": {},
     "ghcr.io/openfactoryio/openfactory-sdk/grafana:0.6.8-rc.2": {},
