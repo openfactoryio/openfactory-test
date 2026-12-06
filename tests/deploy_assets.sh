@@ -4,6 +4,7 @@
 ofa apps up /workspaces/openfactory-test/ressources/apps/demo
 ofa apps up /workspaces/openfactory-test/ressources/apps/fastapiDemo
 ofa apps up /workspaces/openfactory-test/ressources/apps/flaskDemo
+ofa apps up /workspaces/openfactory-test/ressources/apps/streamlitDemo
 ofa device up /workspaces/openfactory-test/ressources/devices
 
 sleep 2
